@@ -1,24 +1,30 @@
-# FatturaPA XML Generator
+# Generatore di Fatture Elettroniche FatturaPA
 
-Automatic generator of synthetic Italian electronic invoices in **FatturaPA FPR12** format — the standard required by the Italian Revenue Agency (Agenzia delle Entrate) for B2B and B2G e-invoicing.
+Genera automaticamente fatture elettroniche in formato **FatturaPA FPR12**, lo standard XML obbligatorio richiesto dall'Agenzia delle Entrate per la fatturazione B2B e verso la Pubblica Amministrazione italiana.
 
-## What it does
+## Cosa fa
 
-- Generates **50 synthetic invoices** with randomized but structurally valid data
-- Produces fully compliant XML following the FPR12 schema
-- Covers all mandatory fields: seller/buyer details, line items, VAT, totals, payment info
-- Output ready for validation against the official XSD schema
+Lo script Python costruisce un documento XML conforme alle specifiche FatturaPA, includendo:
+- Dati del cedente/prestatore (fornitore)
+- Dati del cessionario/committente (cliente PA)
+- Dati del documento (numero, data, importo, IVA)
+- Validazione della struttura XML generata
 
-## Tech stack
+## Come si usa
 
-- Python 3
-- `xml.etree.ElementTree` — standard library XML builder
-- `random` / `datetime` — synthetic data generation
+```bash
+pip install lxml
+python fattura_generator.py
+```
 
-## Usage
+L'output è un file `.xml` pronto per essere inviato al Sistema di Interscambio (SDI).
 
-Open `notebook.ipynb` in Google Colab or Jupyter and run all cells. The notebook generates the XML files and prints a sample invoice structure.
+## Tecnologie
 
-## Topics
+- `Python` — logica di generazione
+- `lxml` / `xml.etree` — costruzione e validazione XML
+- Standard FatturaPA FPR12 (Agenzia delle Entrate)
 
-`python` `xml` `fatturapa` `e-invoicing` `italy` `fpr12` `automation`
+## Tag
+
+`python` `xml` `fatturazione-elettronica` `fatturapa` `pubblica-amministrazione` `fpr12`
